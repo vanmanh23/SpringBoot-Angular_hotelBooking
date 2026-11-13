@@ -64,6 +64,14 @@ python scripts/demo-data/generate.py           # only writes scripts/demo-data/s
 python scripts/demo-data/generate.py --apply   # ...and loads them into the compose Postgres
 ```
 
+## API docs (Swagger UI)
+With the stack running, open **http://localhost:8080/swagger-ui.html**. The gateway combines the OpenAPI spec of
+every service into one page; switch services with the *Select a definition* dropdown (top right).
+To call protected endpoints: run `POST /api/v1/auth/login` in **auth-service** → copy `accessToken` →
+**Authorize** → paste it. The token is kept across services and page reloads. "Try it out" requests go through the
+gateway. Each service also serves its own UI (`http://localhost:808x/swagger-ui.html`) and raw spec (`/v3/api-docs`).
+Turn all of it off (e.g. in production) with `SWAGGER_ENABLED=false`.
+
 ## Develop locally
 ```bash
 # Infrastructure only

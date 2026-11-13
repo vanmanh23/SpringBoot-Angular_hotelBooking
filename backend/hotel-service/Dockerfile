@@ -20,6 +20,6 @@ USER app
 WORKDIR /app
 COPY --from=build /src/hotel-service/target/hotel-service-*.jar app.jar
 EXPOSE 8082
-HEALTHCHECK --interval=15s --timeout=3s --start-period=60s --retries=5 \
+HEALTHCHECK --interval=15s --timeout=3s --start-period=180s --retries=5 \
   CMD wget -qO- http://localhost:8082/actuator/health/readiness || exit 1
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]

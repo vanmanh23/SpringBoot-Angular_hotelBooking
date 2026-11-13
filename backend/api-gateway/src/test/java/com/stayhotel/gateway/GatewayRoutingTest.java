@@ -93,6 +93,24 @@ class GatewayRoutingTest {
                 .expectBody(String.class).isEqualTo(expectedService + " " + path);
     }
 
+    @ParameterizedTest
+    @CsvSource({"auth", "hotel", "booking", "payment", "review", "notification"})
+    void apiDocsAreProxiedToEachServiceSpec(String service) {
+        client.get().uri("/api-docs/" + service + "-service").exchange()
+                .expectStatus().isOk()
+                .expectBody(String.class).isEqualTo(service + " /v3/api-docs");
+    }
+
+    @Test
+    void swaggerUiListsEveryServiceSpec() {
+        client.get().uri("/v3/api-docs/swagger-config").exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.urls.length()").isEqualTo(SERVICES.size())
+                .jsonPath("$.urls[?(@.name == 'booking-service')].url").isEqualTo("/api-docs/booking-service");
+        client.get().uri("/swagger-ui.html").exchange().expectStatus().is3xxRedirection();
+    }
+
     @Test
     void correlationIdIsGeneratedAndForwarded() {
         String id = client.get().uri("/api/v1/hotels").exchange()

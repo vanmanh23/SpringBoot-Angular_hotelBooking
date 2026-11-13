@@ -55,3 +55,10 @@ logging:
 stayhotel:
   audit:
     enabled: true   # BR-32: staff actions recorded in audit_logs
+
+# OpenAPI spec at /v3/api-docs and Swagger UI at /swagger-ui.html (aggregated by the gateway). Off in prod: SWAGGER_ENABLED=false.
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}

@@ -32,6 +32,18 @@ class HotelServiceSmokeTest {
     }
 
     @Test
+    void openApiSpecAndSwaggerUiArePublic() {
+        ResponseEntity<String> spec = http.getForEntity("/v3/api-docs", String.class);
+        assertThat(spec.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(spec.getBody())
+                .contains("\"title\":\"Stay Hotel - hotel-service\"")
+                .contains("\"/api/v1/hotels\"")
+                .contains("\"bearerAuth\"")
+                .contains("\"servers\":[{\"url\":\"/\"");
+        assertThat(http.getForEntity("/swagger-ui/index.html", String.class).getStatusCode()).isEqualTo(HttpStatus.OK);
+    }
+
+    @Test
     void apiRequiresAuthentication() {
         ResponseEntity<String> res = http.getForEntity("/api/v1/anything", String.class);
         assertThat(res.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);

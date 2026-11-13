@@ -64,3 +64,10 @@ management:
 logging:
   pattern:
     correlation: "[%X{correlationId:-}] "
+
+# OpenAPI spec at /v3/api-docs and Swagger UI at /swagger-ui.html (aggregated by the gateway). Off in prod: SWAGGER_ENABLED=false.
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}

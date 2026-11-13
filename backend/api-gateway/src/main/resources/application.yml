@@ -29,6 +29,43 @@ spring:
             - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials X-Correlation-Id, RETAIN_FIRST
           # Order matters: the more specific /hotels/{id}/reviews route must precede the generic /hotels/** route.
           routes:
+            # Each service's OpenAPI spec, re-exposed under /api-docs/{service} for the aggregated Swagger UI.
+            - id: api-docs-auth
+              uri: ${services.auth-url}
+              predicates:
+                - Path=/api-docs/auth-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: api-docs-hotel
+              uri: ${services.hotel-url}
+              predicates:
+                - Path=/api-docs/hotel-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: api-docs-booking
+              uri: ${services.booking-url}
+              predicates:
+                - Path=/api-docs/booking-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: api-docs-payment
+              uri: ${services.payment-url}
+              predicates:
+                - Path=/api-docs/payment-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: api-docs-review
+              uri: ${services.review-url}
+              predicates:
+                - Path=/api-docs/review-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: api-docs-notification
+              uri: ${services.notification-url}
+              predicates:
+                - Path=/api-docs/notification-service
+              filters:
+                - SetPath=/v3/api-docs
             # Booking-owned views nested under manage/admin paths must precede the generic hotel/auth routes.
             - id: manage-hotel-bookings
               uri: ${services.booking-url}
@@ -74,6 +111,32 @@ spring:
               uri: ${services.notification-url}
               predicates:
                 - Path=/api/v1/notifications,/api/v1/notifications/**
+
+# Aggregated Swagger UI: http://localhost:8080/swagger-ui.html - pick a service in the top-right dropdown.
+# "Try it out" calls go through this gateway (each spec declares a relative server URL).
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    urls-primary-name: hotel-service
+    persist-authorization: true
+    display-request-duration: true
+    try-it-out-enabled: true
+    tags-sorter: alpha
+    urls:
+      - name: auth-service
+        url: /api-docs/auth-service
+      - name: hotel-service
+        url: /api-docs/hotel-service
+      - name: booking-service
+        url: /api-docs/booking-service
+      - name: payment-service
+        url: /api-docs/payment-service
+      - name: review-service
+        url: /api-docs/review-service
+      - name: notification-service
+        url: /api-docs/notification-service
 
 management:
   endpoints:

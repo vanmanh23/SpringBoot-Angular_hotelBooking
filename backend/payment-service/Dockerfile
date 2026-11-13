@@ -20,6 +20,6 @@ USER app
 WORKDIR /app
 COPY --from=build /src/payment-service/target/payment-service-*.jar app.jar
 EXPOSE 8084
-HEALTHCHECK --interval=15s --timeout=3s --start-period=60s --retries=5 \
+HEALTHCHECK --interval=15s --timeout=3s --start-period=180s --retries=5 \
   CMD wget -qO- http://localhost:8084/actuator/health/readiness || exit 1
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]
